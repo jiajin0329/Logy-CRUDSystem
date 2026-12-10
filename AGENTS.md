@@ -2,6 +2,10 @@
 
 本規範適用於整個儲存庫。專案採用 ASP.NET Core 10 MVC，目標框架為 `net10.0`，命名空間為 `Logy_CRUDSystem`。從 `Program.cs` 查看服務註冊與路由，從 `Controllers/`、`Models/` 和 `Views/` 追蹤一次請求涉及的程式碼。
 
+## 功能規格
+
+- 實作或修改功能前，先查閱 [docs/specs/](docs/specs/) 中對應的規格，並依照其中的需求與驗收條件進行開發與驗證。
+
 ## Mac mini M6 與 VS Code
 
 - 使用 macOS Arm64 版 .NET 10 SDK。以 VS Code 開啟含有 `Logy-CRUDSystem.csproj` 的根目錄，使用 C# Dev Kit 進行偵錯與測試探索。需要查詢資料庫時，可使用 Microsoft 的 SQL Server (mssql) 擴充套件。
