@@ -1,3 +1,5 @@
+using Logy.CRUDSystem.Application.Interfaces;
+using Logy.CRUDSystem.Application.Todos;
 using Logy.CRUDSystem.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<ICrudService<TodoDto, CreateTodoDto, UpdateTodoDto>, TodoService>();
 
 var app = builder.Build();
 

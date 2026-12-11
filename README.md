@@ -31,6 +31,18 @@ dotnet tool install --global dotnet-ef --version 10.0.15
 dotnet ef database update --project src/Logy.CRUDSystem.Infrastructure --startup-project src/Logy.CRUDSystem.Web --context AppDbContext -- --environment Development
 ```
 
+## 後端測試
+
+從根目錄執行單元測試與 SQL Server 整合測試。整合測試使用測試專案 User Secrets 的 `ConnectionStrings:TestConnection`，也可用環境變數 `ConnectionStrings__TestConnection` 覆寫。本專案目前指定本機 `Logy.CRUDSystem` 作為測試庫。請在新環境明確指定測試資料庫。
+
+```sh
+dotnet user-secrets set "ConnectionStrings:TestConnection" "<測試資料庫連線字串>" --project tests/Logy.CRUDSystem.IntegrationTests
+dotnet test tests/Logy.CRUDSystem.UnitTests/Logy.CRUDSystem.UnitTests.csproj
+dotnet test tests/Logy.CRUDSystem.IntegrationTests/Logy.CRUDSystem.IntegrationTests.csproj
+```
+
+整合測試會套用尚未執行的 Migration。CRUD 案例以新產生的 Id 驗證提交與實體刪除，資料庫約束案例則在交易內執行並回滾。
+
 ## 本機啟動
 
 目前 Web 專案仍提供 ASP.NET Core MVC 範本首頁 `Home/Index`。建置後可使用 `https` profile 啟動。

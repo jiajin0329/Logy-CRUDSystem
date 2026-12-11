@@ -14,7 +14,7 @@
 - 修改前先定位責任層。領域規則放 Domain，服務與契約放 Application，EF Core 10 與 SQL Server 放 Infrastructure，MVC、Razor 及 ViewModel 放 Web。依 [AGENTS.md 第 3 節](../../AGENTS.md#3-solution-與專案依賴) 檢查專案參考。
 - 新增或修改 ToDo 流程時，沿用 `TodoController`、`TodoService` 與通用 CRUD 流程。通用類別保持可重用。Entity、DTO 與 ViewModel 分開並手動映射。
 - 寫入操作由 Service 呼叫 Unit of Work 提交。Repository 與 Unit of Work 共用 Scoped DbContext。建立及修改時間由通用服務透過 `TimeProvider` 取得。
-- Migration 手動套用。整合測試只使用獨立 SQL Server 測試資料庫。連線憑證透過 User Secrets 或環境變數提供。
+- Migration 手動套用。整合測試只使用明確指定的 SQL Server 測試資料庫。目前指定本機 `Logy.CRUDSystem` 作為測試庫，與未來雲端部署的資料庫分開。連線憑證透過 User Secrets 或環境變數提供。
 - 程式識別字用英文，註解與介面文字用繁體中文。命名、縮排、編譯與 XML 文件遵循 [AGENTS.md 第 9 節](../../AGENTS.md#9-開發規範與測試)。
 - 依[第 3 節](#3-實作順序與交付物)選取本次交付的里程碑，建置、Migration 與測試指令見 [AGENTS.md 第 10 節](../../AGENTS.md#10-建置migration-與驗證指令)。實際結果記入 [PROGRESS.md](../PROGRESS.md)，並引用第 4 節對應的 AC 編號。
 
@@ -117,9 +117,9 @@ Phase 1 依下列六個里程碑實作。可逐項驗證並在中途交接。跨
 ### 架構品質
 
 - [ ] **AC-19 依賴方向**　逐一核對 Domain、Application、Infrastructure 與 Web 的專案參考是否符合 [AGENTS.md 第 3 節](../../AGENTS.md#3-solution-與專案依賴)。Controller 經由應用服務操作。
-- [ ] **AC-20 Generic Repository**　通用實作只依賴 `TEntity : BaseEntity`，無 ToDo 專屬邏輯，無 EF 查詢型別外洩，提交由 Unit of Work 負責。
-- [ ] **AC-21 Generic Service**　`TodoService` 複用通用五項流程，透過映射及驗證擴充點提供專屬行為。基底類別無 ToDo 專屬邏輯。
+- [x] **AC-20 Generic Repository**　通用實作只依賴 `TEntity : BaseEntity`，無 ToDo 專屬邏輯，無 EF 查詢型別外洩，提交由 Unit of Work 負責。
+- [x] **AC-21 Generic Service**　`TodoService` 複用通用五項流程，透過映射及驗證擴充點提供專屬行為。基底類別無 ToDo 專屬邏輯。
 - [ ] **AC-22 型別分離**　Entity、三個 DTO、五個 ViewModel 各負其責，GET 與 POST 流程均使用手動映射。
-- [ ] **AC-23 EF Core 隔離**　Domain 與 Application 的專案、公開契約及程式碼均無 EF Core 直接依賴。
+- [x] **AC-23 EF Core 隔離**　Domain 與 Application 的專案、公開契約及程式碼均無 EF Core 直接依賴。
 - [ ] **AC-24 單元測試**　執行 UnitTests，全數通過，涵蓋 [AGENTS.md 第 9 節](../../AGENTS.md#9-開發規範與測試) 的五個單元受測範圍。
-- [ ] **AC-25 整合測試**　以獨立 SQL Server 執行 IntegrationTests，全數通過，涵蓋 Repository、Unit of Work、EF Core 映射與 SQL Server 約束。
+- [x] **AC-25 整合測試**　以獨立 SQL Server 執行 IntegrationTests，全數通過，涵蓋 Repository、Unit of Work、EF Core 映射與 SQL Server 約束。
