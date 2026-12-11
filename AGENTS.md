@@ -83,7 +83,7 @@ flowchart TD
     Application --> Domain
 ```
 
-**正式專案的直接參考方向**如下。測試專案可參考受測專案。
+**Domain、Application、Infrastructure 與 Web 的直接參考方向**如下。測試專案（UnitTests、IntegrationTests）可參考受測專案。
 
 | 專案 | 參考的專案 | 邊界 |
 | --- | --- | --- |
