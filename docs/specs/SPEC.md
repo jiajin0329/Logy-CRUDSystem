@@ -6,7 +6,7 @@
 | 需求狀態 | 已確認，21 / 21 個議題已定案 |
 | 實作起點 | 開發準備。v1.0 定案時尚未建立正式程式碼、資料庫或測試 |
 | 驗收起點 | 0 / 25。完成條件見第 4 節 |
-| 執行方式 | 先讀 [AGENTS.md 的目標與範圍](../../AGENTS.md#1-目標與範圍)，依本文件第 1 節的規則及第 3 節的順序實作，以 [AGENTS.md 的建置與驗證指令](../../AGENTS.md#10-建置migration-與驗證指令) 驗證，並記錄本文件第 4 節的驗收結果 |
+| 接手入口 | [目前進度與下一步](../PROGRESS.md) 記錄實際進度。第 3 節定義各里程碑的完成條件，第 4 節記錄 Phase 1 正式驗收結果 |
 
 ## 1. Phase 1 實作規則
 
@@ -16,7 +16,7 @@
 - 寫入操作由 Service 呼叫 Unit of Work 提交。Repository 與 Unit of Work 共用 Scoped DbContext。建立及修改時間由通用服務透過 `TimeProvider` 取得。
 - Migration 手動套用。整合測試只使用獨立 SQL Server 測試資料庫。連線憑證透過 User Secrets 或環境變數提供。
 - 程式識別字用英文，註解與介面文字用繁體中文。命名、縮排、編譯與 XML 文件遵循 [AGENTS.md 第 9 節](../../AGENTS.md#9-開發規範與測試)。
-- 從 [第 3 節的實作順序](#3-實作順序與交付物) 選取對應步驟，依 [AGENTS.md 第 10 節](../../AGENTS.md#10-建置migration-與驗證指令) 的指令驗證。完成回報引用 [第 4 節驗收清單](#4-第一階段驗收清單) 的 `AC-01` 至 `AC-25` 編號，勾選已有驗證結果的項目。
+- 依[第 3 節](#3-實作順序與交付物)選取本次交付的里程碑，建置、Migration 與測試指令見 [AGENTS.md 第 10 節](../../AGENTS.md#10-建置migration-與驗證指令)。實際結果記入 [PROGRESS.md](../PROGRESS.md)，並引用第 4 節對應的 AC 編號。
 
 ## 2. 領域模型與資料表
 
@@ -39,18 +39,49 @@
 
 ## 3. 實作順序與交付物
 
-下表是開發順序。可隨各階段建立對應測試。各階段的實作與驗收進度，以實際產物、測試及操作結果記錄。
+Phase 1 依下列六個里程碑實作。可逐項驗證並在中途交接。跨里程碑的 AC 可累積證據，例如 M3 確認 UTC 寫入時間，M4 核對畫面時間格式，兩者均符合 AC-14 後才勾選。
 
-| 步驟 | Codex 任務 | 可檢查的產物或結果 |
-| ---: | --- | --- |
-| 1 | 建立 Solution、四個正式專案（Domain、Application、Infrastructure、Web）、兩個測試專案（UnitTests、IntegrationTests）及 [AGENTS.md 第 3 節](../../AGENTS.md#3-solution-與專案依賴) 的參考關係。加入共用設定、套件集中管理、SDK 設定與 Git 忽略規則 | `dotnet sln Logy-CRUDSystem.sln list` 列出六個專案，還原與建置成功 |
-| 2 | 實作 `BaseEntity`、`TodoItem`、`TodoStatus` 與領域驗證 | 依 [BaseEntity 定義](../../AGENTS.md#5-baseentity) 與本文件第 2 節檢查型別、合法值與邊界 |
-| 3 | 建立三個 Application 契約、通用服務、DTO 與 `TodoService` | 五種流程可由替身 Repository、Unit of Work 與可控制的時間來源驗證 |
-| 4 | 實作 `AppDbContext`、Fluent API、Generic Repository、Unit of Work 與 Infrastructure DI | Repository 與 Unit of Work 在同一 scope 使用同一個 DbContext |
-| 5 | 設定 SQL Server、連線來源及初始 Migration。提供 EF CLI 可載入的 Web 啟動設定 | 在指定的空白開發資料庫手動套用 Migration，產生本文件第 2 節所述的資料表，包含繼承的共用欄位 |
-| 6 | 完成 `TodoController`、五個 ViewModel 與五個 Razor 頁面。接上 DI、路由、輸入驗證、安全性、日誌與全域錯誤處理 | 從首頁完成一筆待辦的建立、查看、修改及確認刪除 |
-| 7 | 補齊 [AGENTS.md 第 9 節](../../AGENTS.md#9-開發規範與測試) 的單元測試與 SQL Server 整合測試 | 兩個測試專案（UnitTests、IntegrationTests）均有實際執行的案例，分別記錄結果 |
-| 8 | 完成第 4 節驗收及 README | README 可供另一位開發者重現 SDK 與套件還原、Secrets 設定、Migration、HTTPS 啟動及獨立資料庫測試 |
+### M1 專案可建置
+
+將既有 MVC 範本整理至 Web 專案，建立 Solution、四個正式專案及兩個測試專案。加入 SDK 版本、共用編譯設定、NuGet 套件集中管理與 Git 忽略規則。
+
+**完成條件**　執行 `dotnet sln Logy-CRUDSystem.sln list` 列出預期的六個專案，逐一核對[專案參考方向](../../AGENTS.md#32-專案依賴方向)。還原與建置成功，並確認已啟用 TreatWarningsAsErrors。對應 AC-01、AC-02，以及 AC-19 的專案參考部分。
+
+### M2 資料庫結構
+
+建立 `BaseEntity`、`TodoItem`、`TodoStatus`、`AppDbContext` 與 Fluent API 映射，設定 SQL Server、連線來源、Infrastructure DI 與 EF CLI 可載入的 Web 啟動設定，產生初始 Migration。
+
+**完成條件**　在指定的空白開發資料庫手動套用 Migration。查閱 SQL Server 中的 `TodoItems`，逐欄比對 Id、CreatedAt、UpdatedAt、Title、Description、Status 的型別、可空性及字串長度，確認主鍵為 Id，初始待辦筆數為 0。欄位定義見第 2 節與 [BaseEntity 定義](../../AGENTS.md#5-baseentity)。對應 AC-03，並記錄 AC-18 的連線設定檢查。
+
+### M3 後端 CRUD
+
+實作領域驗證、Application 三個契約、通用 CRUD 服務、ToDo DTO 與手動映射，以及 Repository、Unit of Work 和 DI 註冊。
+
+**完成條件**　用替身及固定時間驗證五種服務操作、輸入邊界、狀態切換、查無資料、UTC 時間與提交時機。Repository 與 Unit of Work 在同一 scope 共用 DbContext。在獨立 SQL Server 測試資料庫套用 Migration，檢查實際映射與約束，以新 scope 確認新增、查詢、更新及刪除結果。對應 AC-20、AC-21、AC-23、AC-25，並為 AC-09、AC-12、AC-14、AC-22、AC-24 記錄後端驗證結果。
+
+### M4 網頁畫面
+
+接上首頁路由、讀取服務與五個 ViewModel，透過 HTTPS 開啟實際 Razor 頁面。依[既有 MVC 規格](../../AGENTS.md#8-mvc-頁面與使用者操作)逐頁核對欄位、繁體中文文案與按鈕。
+
+| 頁面 | 畫面完成條件 |
+| --- | --- |
+| 列表 | 根路徑顯示標題、中文狀態、建立時間與總筆數。每筆有「詳細資料」、「編輯」、「刪除」入口，空列表仍有「新增」，筆數顯示為 0。 |
+| 詳細資料 | 顯示指定待辦的標題、說明、中文狀態、建立與修改時間。有值的時間依 UTC+8 及 `yyyy-MM-dd HH:mm:ss` 顯示。 |
+| 新增 | 顯示標題、說明、狀態與送出按鈕。選單列出「未開始」、「處理中」、「確認中」、「已完成」，預選「未開始」。 |
+| 編輯 | 標題、說明及狀態帶入指定待辦的目前值，並顯示儲存按鈕。 |
+| 刪除確認 | 獨立頁面能辨識即將刪除的待辦，確認文案與按鈕清楚表達刪除動作。 |
+
+**完成條件**　五頁皆有實際觀察紀錄，列表涵蓋空白與有資料兩種情況。對應 AC-04，以及 AC-05 至 AC-10、AC-14、AC-22 的畫面部分。送出後的結果於 M5 驗收。
+
+### M5 網頁互動
+
+完成 `TodoController` 寫入流程、表單驗證、重新導向、TempData、表單安全、日誌與全域例外處理，補齊 Controller 單元測試。
+
+**完成條件**　從首頁走完新增、列表、查看、修改及刪除。分別驗證離開刪除頁仍保留資料、確認後實體刪除、無效表單保留輸入、目標不存在時回傳 404，以及寫入成功後的中文提示與重新導向。重新啟動 Web 後仍可讀取已儲存的待辦。依第 4 節核對 AC-05 至 AC-17 的完整操作結果，並完成 AC-19、AC-22、AC-24 的 Web 與測試部分。
+
+### M6 整體交付
+
+**完成條件**　另一位開發者可依 README 重現 SDK 與套件還原、連線設定、建置、Migration、HTTPS 啟動及獨立資料庫測試。分別執行 UnitTests 與 IntegrationTests，記錄實際結果。完成 AC-18 的設定及敏感資訊檢查，逐項確認第 4 節 AC-01 至 AC-25 都有通過的證據。
 
 ## 4. 第一階段驗收清單
 
@@ -58,8 +89,8 @@
 
 ### 專案環境
 
-- [ ] **AC-01 還原**　Solution 的六個專案均能還原 NuGet 套件。
-- [ ] **AC-02 建置**　Solution 建置成功，編譯警告視為錯誤的設定已啟用。
+- [x] **AC-01 還原**　Solution 的六個專案均能還原 NuGet 套件。
+- [x] **AC-02 建置**　Solution 建置成功，編譯警告視為錯誤的設定已啟用。
 - [ ] **AC-03 Migration**　在指定的空白 SQL Server 資料庫手動套用初始 Migration，得到第 2 節的 `TodoItems` 結構且沒有 Seed Data。
 - [ ] **AC-04 啟動**　Web 可透過 HTTPS 啟動，開啟根路徑可看到繁體中文待辦列表。
 

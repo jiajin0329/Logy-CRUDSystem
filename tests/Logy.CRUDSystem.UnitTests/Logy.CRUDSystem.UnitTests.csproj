@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="NSubstitute" />
+        <PackageReference Include="xunit" />
+        <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="../../src/Logy.CRUDSystem.Domain/Logy.CRUDSystem.Domain.csproj" />
+        <ProjectReference Include="../../src/Logy.CRUDSystem.Application/Logy.CRUDSystem.Application.csproj" />
+        <ProjectReference Include="../../src/Logy.CRUDSystem.Web/Logy.CRUDSystem.Web.csproj" />
+    </ItemGroup>
+</Project>

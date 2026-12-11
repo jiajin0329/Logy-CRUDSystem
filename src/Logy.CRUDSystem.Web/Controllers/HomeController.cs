@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Logy_CRUDSystem.Models;
+using Logy.CRUDSystem.Web.ViewModels;
 
-namespace Logy_CRUDSystem.Controllers;
+namespace Logy.CRUDSystem.Web.Controllers;
 
 public class HomeController : Controller
 {

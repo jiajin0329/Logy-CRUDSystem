@@ -1,4 +1,4 @@
-namespace Logy_CRUDSystem.Models;
+namespace Logy.CRUDSystem.Web.ViewModels;
 
 public class ErrorViewModel
 {

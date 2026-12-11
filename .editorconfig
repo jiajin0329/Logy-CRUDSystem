@@ -1,0 +1,10 @@
+root = true
+
+[*.{cs,cshtml,csproj,props,json}]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped

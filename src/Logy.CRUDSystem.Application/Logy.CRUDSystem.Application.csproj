@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Logy.CRUDSystem.Domain/Logy.CRUDSystem.Domain.csproj" />
+    </ItemGroup>
+</Project>

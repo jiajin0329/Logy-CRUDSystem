@@ -27,10 +27,11 @@
 
 ## 2. 開發依據
 
-- 先確認本文件第 1 節的範圍，再依 [docs/specs/SPEC.md](docs/specs/SPEC.md) 核對 Phase 1 實作規則、ToDo 領域需求、實作順序與驗收條件。功能實作前，先找出本次任務對應的需求和驗收項目。
+- 接手時先讀 [目前進度與下一步](docs/PROGRESS.md)，核對工作區是否與上次紀錄一致。依本文件第 1 節確認範圍，再到 [SPEC.md 第 3 節](docs/specs/SPEC.md#3-實作順序與交付物) 找到本次里程碑的交付物與對應驗收項目。
 - 先檢查受影響的程式、測試與建置設定。沿用符合規格的既有結構、命名及執行指令。
 - 區分已定案的設計與對話中曾討論的方案。若規格有缺漏，且選擇會改變對外行為、資料相容性或架構，先指出涉及哪一項需求，並向使用者確認。可獨立完成的項目可繼續進行。
-- 依照驗收條件驗證變更。回報時列出已完成的需求、實際執行的指令及結果。若有未驗證項目，說明原因。
+- 每次收尾都更新 `docs/PROGRESS.md`，即使只完成里程碑的一部分。寫明上次完成的工作、待驗或受阻事項、下一個可直接執行的動作，並將實際指令與結果、測試名稱或畫面觀察記在對應里程碑下。
+- 已實作但尚缺驗證結果時標為「待驗收」，註明缺少的檢查或環境。里程碑的完成條件全部通過後才標為「已完成」。正式 AC 在整項通過時勾選於 SPEC.md 第 4 節，回報時引用編號與實際結果。
 - 使用者變更第一階段需求時，更新需求所在的章節，並同步更新 [SPEC.md 的驗收清單](docs/specs/SPEC.md#4-第一階段驗收清單)。
 
 ## 3. Solution 與專案依賴
@@ -62,6 +63,7 @@ flowchart TD
 | 相對路徑 | 責任與必要結構 |
 | --- | --- |
 | 根目錄 | `Logy-CRUDSystem.sln`、`README.md`、`.gitignore`、`.editorconfig`、`global.json`、`Directory.Build.props`、`Directory.Packages.props`、`AGENTS.md` |
+| `docs/PROGRESS.md` | 目前里程碑、交接事項及各里程碑的驗證紀錄 |
 | `docs/specs/` | `SPEC.md` 記錄第一階段需求、架構設計與驗收清單 |
 | `src/Logy.CRUDSystem.Domain/` | `Common/` 放 `BaseEntity`，`Entities/` 放 `TodoItem`，`Enums/` 放 `TodoStatus` |
 | `src/Logy.CRUDSystem.Application/` | `Common/` 放通用 CRUD 流程，`Interfaces/` 放服務及持久化契約，`Todos/` 放 ToDo 功能 |
@@ -109,6 +111,7 @@ Logy-CRUDSystem/
 ├── Directory.Build.props
 ├── Directory.Packages.props
 ├── docs/
+│   ├── PROGRESS.md
 │   └── specs/
 │       └── SPEC.md
 ├── src/
