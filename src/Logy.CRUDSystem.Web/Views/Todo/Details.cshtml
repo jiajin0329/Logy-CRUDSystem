@@ -1,0 +1,21 @@
+@model TodoDetailsViewModel
+@{
+    ViewData["Title"] = "詳細資料";
+}
+<div class="editor">
+    <a class="back-link" asp-action="Index">返回列表</a>
+    <h1>詳細資料</h1>
+    <section class="sheet p-4">
+        <h2 class="item-title">@Model.Title</h2>
+        <span class="status">@Model.Status</span>
+        <dl class="detail-fields">
+            <dt>說明</dt>
+            <dd class="description">@(Model.Description ?? "未填寫")</dd>
+            <dt>建立時間</dt>
+            <dd class="timestamp">@Model.CreatedAt</dd>
+            <dt>修改時間</dt>
+            <dd class="timestamp">@(Model.UpdatedAt ?? "尚未修改")</dd>
+        </dl>
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">編輯</a>
+    </section>
+</div>

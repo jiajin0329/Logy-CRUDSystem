@@ -1,0 +1,16 @@
+@model TodoFormViewModel
+<div class="mb-4">
+    <label asp-for="Title" class="form-label">標題（必填）</label>
+    <input asp-for="Title" class="form-control" maxlength="200" required />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="mb-4">
+    <label asp-for="Description" class="form-label">說明</label>
+    <textarea asp-for="Description" class="form-control" rows="5" maxlength="2000"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+<div class="mb-4">
+    <label asp-for="Status" class="form-label">狀態</label>
+    <select asp-for="Status" asp-items="TodoDisplay.StatusOptions()" class="form-select"></select>
+    <span asp-validation-for="Status" class="text-danger"></span>
+</div>
