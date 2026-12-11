@@ -91,7 +91,7 @@ Phase 1 依下列六個里程碑實作。可逐項驗證並在中途交接。跨
 
 - [x] **AC-01 還原**　Solution 的六個專案均能還原 NuGet 套件。
 - [x] **AC-02 建置**　Solution 建置成功，編譯警告視為錯誤的設定已啟用。
-- [ ] **AC-03 Migration**　在指定的空白 SQL Server 資料庫手動套用初始 Migration，得到第 2 節的 `TodoItems` 結構且沒有 Seed Data。
+- [x] **AC-03 Migration**　在指定的空白 SQL Server 資料庫手動套用初始 Migration，得到第 2 節的 `TodoItems` 結構且沒有 Seed Data。
 - [ ] **AC-04 啟動**　Web 可透過 HTTPS 啟動，開啟根路徑可看到繁體中文待辦列表。
 
 ### CRUD 功能

@@ -16,6 +16,21 @@ dotnet restore Logy-CRUDSystem.sln
 dotnet build Logy-CRUDSystem.sln --no-restore
 ```
 
+## 開發資料庫
+
+`Database:Provider` 預設為 `SqlServer`。請為本專案指定一個空白 SQL Server 開發資料庫，將連線字串存入 Web 專案的 User Secrets，或設定環境變數 `ConnectionStrings__DefaultConnection`。User Secrets 的設定指令如下，請將佔位文字換成本機連線字串。
+
+```sh
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<開發資料庫連線字串>" --project src/Logy.CRUDSystem.Web
+```
+
+本專案使用 EF Core 與 `dotnet-ef` 10.0.15。首次安裝 CLI 後，從儲存庫根目錄手動套用已有的初始 Migration。
+
+```sh
+dotnet tool install --global dotnet-ef --version 10.0.15
+dotnet ef database update --project src/Logy.CRUDSystem.Infrastructure --startup-project src/Logy.CRUDSystem.Web --context AppDbContext -- --environment Development
+```
+
 ## 本機啟動
 
 目前 Web 專案仍提供 ASP.NET Core MVC 範本首頁 `Home/Index`。建置後可使用 `https` profile 啟動。

@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    </ItemGroup>
+    <ItemGroup>
         <ProjectReference Include="../Logy.CRUDSystem.Application/Logy.CRUDSystem.Application.csproj" />
         <ProjectReference Include="../Logy.CRUDSystem.Domain/Logy.CRUDSystem.Domain.csproj" />
     </ItemGroup>

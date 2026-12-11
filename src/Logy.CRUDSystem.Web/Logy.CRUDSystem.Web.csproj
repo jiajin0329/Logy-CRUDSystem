@@ -1,4 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <UserSecretsId>Logy-CRUDSystem-Web</UserSecretsId>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="../Logy.CRUDSystem.Application/Logy.CRUDSystem.Application.csproj" />
         <ProjectReference Include="../Logy.CRUDSystem.Infrastructure/Logy.CRUDSystem.Infrastructure.csproj" />
