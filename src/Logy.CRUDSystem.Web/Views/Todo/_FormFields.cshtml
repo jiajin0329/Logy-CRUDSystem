@@ -1,4 +1,5 @@
 @model TodoFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <div class="mb-4">
     <label asp-for="Title" class="form-label">標題（必填）</label>
     <input asp-for="Title" class="form-control" maxlength="200" required />
@@ -11,6 +12,11 @@
 </div>
 <div class="mb-4">
     <label asp-for="Status" class="form-label">狀態</label>
-    <select asp-for="Status" asp-items="TodoDisplay.StatusOptions()" class="form-select"></select>
+    <select asp-for="Status" asp-items="TodoDisplay.StatusOptions()" class="form-select" required>
+        @if (ViewData.ModelState[nameof(Model.Status)] is { Errors.Count: > 0 } entry)
+        {
+            <option value="@entry.AttemptedValue" selected>請重新選擇狀態</option>
+        }
+    </select>
     <span asp-validation-for="Status" class="text-danger"></span>
 </div>

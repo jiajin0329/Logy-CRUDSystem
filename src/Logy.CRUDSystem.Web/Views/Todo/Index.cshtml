@@ -2,6 +2,10 @@
 @{
     ViewData["Title"] = "待辦事項";
 }
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
 <div class="page-heading">
     <div>
         <h1>待辦事項</h1>

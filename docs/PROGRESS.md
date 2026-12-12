@@ -4,10 +4,10 @@
 
 | 交接項目 | 目前紀錄 |
 | --- | --- |
-| 目前里程碑 | M4 網頁畫面已完成。下一個里程碑為 M5 網頁互動。 |
-| 上次完成 | 首頁已接至 Todo/Index。已透過 HTTPS 核對列表、詳細資料、新增、編輯與刪除確認頁，包含空列表與有資料的列表。 |
-| 尚待驗收 | 新增、修改、刪除的 POST、表單驗證、安全性與 Controller 測試待 M5。AC-18 的整體設定檢查待 M6。 |
-| 下一步 | 在 TodoController 實作 Create、Edit、Delete 的 POST，先走通只填標題的新增流程，驗證重新導向與 TempData 中文提示，再依 SPEC 第 3 節 M5 完成其餘操作與 Controller 測試。 |
+| 目前里程碑 | M5 網頁互動已完成。下一個里程碑為 M6 整體交付。 |
+| 上次完成 | 完成三個 POST、表單回顯與中文錯誤頁。已在本機 SQL Server 走完 HTTPS CRUD、跨程序重啟讀取及表單安全驗收，42 個單元測試全部通過。 |
+| 尚待驗收 | AC-18 的設定與敏感資訊檢查，以及 M6 的 README 重現和完整測試。 |
+| 下一步 | 依 SPEC 第 3 節 M6 補齊 README，依文件重走設定、建置、Migration、HTTPS 啟動與兩套測試，再逐項核對 25 項 AC。 |
 
 各里程碑的交付內容見 [SPEC.md 第 3 節](specs/SPEC.md#3-實作順序與交付物)，正式驗收結果見[第 4 節](specs/SPEC.md#4-第一階段驗收清單)。
 
@@ -19,7 +19,7 @@
 | M2 資料庫結構 | 已完成 | 在 SQL Server 開發資料庫 `Logy.CRUDSystem` 套用 `20261211174116_InitialCreate`。六個欄位、主鍵均符合規格，初始待辦為 0 筆（AC-03）。 |
 | M3 後端 CRUD | 已完成 | AC-20、AC-21、AC-23、AC-25 通過。實際指令與測試證據見下方 M3 紀錄。 |
 | M4 網頁畫面 | 已完成 | AC-04、AC-06、AC-07、AC-14 通過。五頁的實際觀察見下方 M4 紀錄。 |
-| M5 網頁互動 | 待實作 | — |
+| M5 網頁互動 | 已完成 | AC-05 至 AC-17、AC-19、AC-22、AC-24 均已通過。操作與測試結果見下方 M5 紀錄。 |
 | M6 整體交付 | 待實作 | — |
 
 M1 執行 `dotnet test tests/Logy.CRUDSystem.UnitTests/Logy.CRUDSystem.UnitTests.csproj --no-build`，VSTest 載入測試組件，回報目前沒有測試案例。單元與 SQL Server 整合測試的驗收依後續里程碑執行。
@@ -67,3 +67,16 @@ dotnet ef database update 20261211174116_InitialCreate --no-build --project src/
 | 刪除確認 | 獨立頁顯示「整理交接清單」、狀態、無法復原的提示與「確認刪除」按鈕。按「取消」返回列表，仍顯示原來的兩筆（AC-10 畫面與取消部分）。 |
 
 五個 GET 頁面各有專用 ViewModel。Controller 經由 Application 服務讀取，明確選取各頁欄位（AC-19、AC-22 的讀取部分）。POST 映射、驗證與 Controller 單元測試接續於 M5。
+
+### M5 驗證紀錄
+
+- `dotnet build Logy-CRUDSystem.sln --no-restore -m:1 -p:UseSharedCompilation=false` 建置六個專案，0 個警告、0 個錯誤。`dotnet test tests/Logy.CRUDSystem.UnitTests/Logy.CRUDSystem.UnitTests.csproj --no-build` 通過 42 個案例，0 個失敗、0 個略過，其中 7 個為新增的 `TodoControllerTests` 案例（AC-24）。
+- 以測試專案的 `ConnectionStrings:TestConnection` 作為驗收程序的 Web 連線，確認目標為本機 `Logy.CRUDSystem`。執行 `dotnet run --no-build --project src/Logy.CRUDSystem.Web --launch-profile https -- --urls https://localhost:17245`，用保留 Cookie 的 HTTPS 用戶端從首頁進入表單，以實際的 Token、路由及重新導向驗收。
+- 從首頁新增，只填標題即可儲存，詳細頁顯示「未開始」與「尚未修改」。停止 Web 程序、以相同設定重新啟動後，仍讀到同一 Id、標題與建立時間。新增、儲存、刪除各自回傳 HTTP 302 至首頁，第一次讀取首頁顯示對應的繁體中文成功提示，再次讀取時提示消失（AC-05、AC-11，列表與詳細頁另見 M4 的 AC-06、AC-07）。
+- 開啟同一筆的兩份編輯表單，先後儲存不同標題、說明與狀態，詳細頁顯示最後提交的內容。逐一經由編輯頁儲存、讀回四種狀態的 16 組起訖組合。更新保留建立時間，原本空白的修改時間變為系統時間（AC-08、AC-09、AC-14）。
+- 讀取刪除確認頁後返回首頁，仍可查看原資料。確認 POST 後清單已移除該項目。同一 Id 的 Details、Edit、Delete GET，以及持舊表單 Token 的 Edit、Delete POST，分別回傳 404。完成全部操作後，直接查詢 `dbo.TodoItems`，本次三個測試 Id 或唯一標題前綴符合的筆數為 0（AC-10、AC-13）。
+- 新增及編輯分別送出純空白標題、201 字元標題、2,001 字元說明、未定義數字及無效文字狀態。各次均回傳 HTTP 200 原表單，保留輸入、顯示欄位錯誤及四個有效選項；無效狀態顯示「請重新選擇狀態」。列表與原資料均未變動。200 字元標題、2,000 字元說明及空說明可儲存並讀回（AC-12）。
+- 三個異動表單皆有 Anti-Forgery Token。每個 POST 分別缺少或使用無效 Token，六次均回傳 400，驗收資料維持原值。標題及說明中的 HTML 標記經過輸出編碼，在列表、詳細頁、編輯表單與刪除確認頁依可見欄位呈現為文字（AC-15、AC-16）。
+- 新增時夾帶 Id 與兩個時間欄位，實際資料使用新 Id、系統建立時間及空修改時間。編輯時提交另一筆的 Id 與自訂時間，僅路由指定的待辦更新，系統維護的時間正確。刪除時夾帶另一筆 Id，該筆仍可讀取（AC-17）。
+- 核對四個正式專案的 `ProjectReference`，符合 AGENTS.md 第 3.2 節。`GetPagesMapServiceDataToPageModelsAsync` 驗證五頁模型，`SuccessfulPostsMapEditableFieldsAndRedirectWithFeedbackAsync` 核對 Controller 傳給應用服務的 DTO、Id、Token 與中文回饋；`ServiceValidationRedisplaysInputWithFieldErrorAsync` 驗證新增及修改的應用服務欄位錯誤可回到原表單（AC-19、AC-22、AC-24）。
+- 另以獨立 Web 程序及空白的 DefaultConnection 開啟首頁，得到 HTTP 500、繁體中文錯誤頁、查詢編號與返回列表連結。伺服器的 `ExceptionHandlerMiddleware[1]` 留下例外型別、缺少設定的診斷訊息及堆疊。驗收程序均已關閉。
