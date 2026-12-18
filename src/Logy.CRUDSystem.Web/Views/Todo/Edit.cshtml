@@ -1,0 +1,12 @@
+@model TodoEditViewModel
+@{
+    ViewData["Title"] = "編輯待辦事項";
+}
+<div class="editor">
+    <a class="back-link" asp-action="Index">返回列表</a>
+    <h1>編輯待辦事項</h1>
+    <form class="sheet p-4" asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+        <partial name="_FormFields" model="Model" />
+        <button type="submit" class="btn btn-primary">儲存</button>
+    </form>
+</div>

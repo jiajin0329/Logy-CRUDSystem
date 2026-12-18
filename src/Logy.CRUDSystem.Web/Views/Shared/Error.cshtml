@@ -1,0 +1,13 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "無法完成操作";
+}
+<div class="editor">
+    <h1>無法完成操作</h1>
+    <p>處理要求時發生錯誤，請稍後再試。</p>
+    @if (Model.ShowRequestId)
+    {
+        <p>查詢編號 <code>@Model.RequestId</code></p>
+    }
+    <a class="back-link" asp-controller="Todo" asp-action="Index">返回待辦列表</a>
+</div>
